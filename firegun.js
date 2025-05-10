@@ -69,6 +69,17 @@ export default class Firegun {
   /**
    *
    * @param {string} path
+   * @param {number} wait
+   * @param {string} prefix
+   * @returns {Promise<*>}
+   */
+  async get(path, wait = 1000, prefix = this.prefix) {
+    return this.Get(path, wait, prefix);
+  }
+
+  /**
+   *
+   * @param {string} path
    * @param {*} data
    * @param {string} prefix
    */
@@ -85,6 +96,16 @@ export default class Firegun {
       g = g.get(p);
     }
     g.put(data);
+  }
+  
+  /**
+   *
+   * @param {string} path
+   * @param {*} data
+   * @param {string} prefix
+   */
+  async put(path, data, prefix = this.prefix) {
+    return this.Put(path, data, prefix);
   }
 
   /**
@@ -106,6 +127,16 @@ export default class Firegun {
     g.on((s) => {
       fn(s);
     });
+  }
+  
+  /**
+   *
+   * @param {string} path
+   * @param {string} prefix
+   * @param {(s:*)=>void} fn
+   */
+  async on(path, prefix = this.prefix, fn) {
+    return this.On(path, prefix, fn);
   }
 }
 
